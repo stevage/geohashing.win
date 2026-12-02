@@ -20,9 +20,10 @@ export default {
         this.pageContent = null
         this.loading = true
         if (this.pageId) {
+          const corsProxy = 'https://proxy.cors.dev/'
           const raw = await fetch(
-            // `https://geohashing.site/api.php?action=parse&page=${this.p.id}&format=json`
-            `https://geohashing.val.run/wiki/?action=parse&page=${this.pageId}&format=json`,
+            `${corsProxy}https://geohashing.site/api.php?action=parse&page=${this.pageId}&format=json`,
+            // `https://geohashing.val.run/wiki/?action=parse&page=${this.pageId}&format=json`,
           ).then((res) => {
             return res.json()
           })

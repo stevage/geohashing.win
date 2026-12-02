@@ -35,7 +35,7 @@ async function recalculateGraticules({ graticuleStats, map }) {
   map.U.setData('graticules', makeGraticuleFeatures({ graticuleStats, map }))
 }
 
-async function selectGraticuleByXY(map: UtilsMap, x: string, y: string) {
+export async function selectGraticuleByXY(map: UtilsMap, x: string, y: string) {
   const graticule = await getGraticuleFeature(x, y)
 
   const bbox = turf.bbox(graticule)
