@@ -16,7 +16,7 @@ export async function findGraticuleByQuery(query: string): Promise<[string, stri
     await getGraticuleNames()
   }
   const graticuleNamesHash = window.graticuleNamesHash as Record<string, string>
-  const m = query.match(/^(-?\d{1,3}),\s*(-?\d{1,3})$/)
+  const m = query.match(/^(-?\d{1,3})[, ]\s*(-?\d{1,3})$/)
   if (m) {
     return [m[1] + ',' + m[2], graticuleNamesHash[m[1] + ',' + m[2]]]
   }
