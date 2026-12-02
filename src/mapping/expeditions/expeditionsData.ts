@@ -145,17 +145,27 @@ function enrichExpeditions(expeditions: FeatureCollection<Point>) {
     const achievements = exp.achievements || []
     exp.transportMode = achievements.includes('Water_geohash_achievement')
       ? 'Boat/swim'
-      : achievements.includes('Walk_geohash_achievement')
-        ? 'Walk'
-        : achievements.includes('Bicycle_geohash_achievement')
-          ? 'Bicycle'
-          : achievements.includes('Public_transport_geohash_achievement')
-            ? 'Public transport'
-            : achievements.includes('Beast_of_burden_geohash_achievement')
-              ? 'Beast of burden'
-              : achievements.includes('Thumbs_up_geohash_achievement')
-                ? 'Hitch-hiking'
-                : 'Other'
+      : achievements.includes('Air_geohash_achievement')
+        ? 'Air'
+        : achievements.includes('Walk_geohash_achievement')
+          ? 'Walk'
+          : achievements.includes('Bicycle_geohash_achievement')
+            ? 'Bicycle'
+            : achievements.includes('Public_transport_geohash_achievement')
+              ? 'Public transport'
+              : achievements.includes('Beast_of_burden_geohash_achievement')
+                ? 'Beast of burden'
+                : achievements.includes('Thumbs_up_geohash_achievement')
+                  ? 'Hitch-hiking'
+                  : 'Other'
+    if (exp.days == 18270) {
+      console.log('here****', exp)
+      console.log('here****', exp)
+      console.log('here****', exp)
+      console.log('here****', exp)
+      console.log('here****', exp)
+      console.log('here****', exp)
+    }
 
     exp.hardship = achievements.includes('One_with_Nature_geohash_achievement')
       ? 'One with nature'
@@ -201,6 +211,7 @@ function enrichExpeditions(expeditions: FeatureCollection<Point>) {
     exp.experienceDaysMin = days.length ? Math.min(...days) : 0
     exp.experienceDaysTotal = days.length ? days.reduce((a: number, b: number) => a + b, 0) : 0
   })
+
   return expeditions
 }
 
@@ -210,7 +221,6 @@ export async function getExpeditions(local: boolean): Promise<FeatureCollection<
   //     ? 'alldata.json'
   //     : 'https://fippe-geojson.glitch.me/alldata.json';
   // const newExpeditions = await window.fetch(url).then((x) => x.json());
-
   const newExpeditions = await expeditionsToGeoJSON()
   await window.graticuleNamesP
 

@@ -45,6 +45,7 @@ const transportModes = [
   'Public transport',
   'Beast of burden',
   'Hitch-hiking',
+  'Air',
   'Other',
 ]
 

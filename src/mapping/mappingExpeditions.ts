@@ -38,6 +38,9 @@ function updateFilters({ map, filters }: { map: mapU; filters: FiltersOptions })
   // console.log('filter', participantsFilter);
   const dayOfWeekFilter =
     filters.dayOfWeek === 'all' ? true : ['==', ['get', 'weekDayName'], filters.dayOfWeek]
+  const includeAirGeohashesFilter = filters.includeAirGeohashes
+    ? true
+    : ['!', ['in', 'Air_geohash_achievement', ['get', 'achievements']]]
   map.U.setFilter(/expeditions-/, [
     'all',
     participantsFilter,
@@ -50,6 +53,7 @@ function updateFilters({ map, filters }: { map: mapU; filters: FiltersOptions })
 
     dayOfWeekFilter,
     successFilter,
+    includeAirGeohashesFilter,
   ])
   map.U.setCircleRadius('expeditions-circles', circleRadiusFunc({ filters }))
   console.log('updateFilters done')
@@ -148,7 +152,11 @@ export async function updateExpeditionsStyle({
     // const expeditions = await getExpeditions(false);
     let expeditions: FeatureCollection<Point> | undefined = undefined
     await report('Load stored expeditions', async () => {
-      expeditions = (await getStoredExpeditions()) ?? undefined
+      if (true || window.location.hostname !== 'localhost') {
+        expeditions = (await getStoredExpeditions()) ?? undefined
+      } else {
+        console.log("Actually don't load stored expeditions on localhost")
+      }
     })
 
     // if (!expeditions) {

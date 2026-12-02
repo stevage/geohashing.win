@@ -28,4 +28,5 @@ export type FiltersOptions = {
   minStreakLength: number
   onlySuccessStreaks: boolean
   animating: boolean
+  includeAirGeohashes: boolean
 }

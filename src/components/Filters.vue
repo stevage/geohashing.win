@@ -43,6 +43,10 @@
         option(value="Saturday") Saturdays
         option(value="Sunday") Sundays
 
+      label.pointer.mb2.db(for="includeAirGeohashes")
+      input.mr2#includeAirGeohashes(type="checkbox" v-model="filters.includeAirGeohashes" :disabled="!enabled")
+      span Include air geohashes
+
 
   h3.mb1 Map
   .group
@@ -84,7 +88,7 @@
       input.w3(type="number" v-model.number="filters.minStreakLength" min="2" size="2" :disabled="!enabled")
     label.db.ml3(v-if="filters.showStreaks")
       input.mr1(type="checkbox" v-model.number="filters.onlySuccessStreaks" :disabled="!enabled")
-      span Only show 100% success treaks
+      span Only show 100% success streaks
       div(style="color: #888; font-size: 0.8em") Excludes success-streaks that have a fail before or after
 </template>
 
@@ -128,6 +132,7 @@ export default {
       showStreaks: false,
       minStreakLength: 3,
       onlySuccessStreaks: true,
+      includeAirGeohashes: false,
     }
     return {
       enabled: true,
